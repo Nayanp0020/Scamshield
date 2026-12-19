@@ -7,3 +7,4 @@ numpy==1.26.4
 scipy==1.14.1
 joblib==1.4.2
 Pillow>=10.4.0
+pyarrow==17.0.0
