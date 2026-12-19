@@ -393,22 +393,30 @@ with col_in:
     st.caption("🔒 Checked in memory, never saved. Don't paste real OTPs, UPI PINs or card numbers.")
 
     should_run = (go or st.session_state["auto_run"]) and engine is not None
+    
     if should_run:
         st.session_state["auto_run"] = False
         raw_text = st.session_state["input_text"]
+
         if not raw_text.strip():
             st.info("Please paste a message or link first.")
         else:
             try:
                 res = engine.analyze(raw_text)
+
             except Exception as e:
+                import traceback
+
                 st.error("Sorry, something went wrong while checking this text.")
-                st.caption(f"Technical detail: {type(e).__name__}")
+                st.exception(e)
+                traceback.print_exc()
                 res = None
+
             if res and not res.get("empty"):
                 st.session_state["last_result"] = res
                 st.session_state["last_input"] = raw_text
                 record_history(raw_text, res)
+
 
     st.markdown("<div class='ss-col-title' style='margin-top:10px'>Recent checks</div>", unsafe_allow_html=True)
     st.markdown(threats_html(st.session_state["history"]), unsafe_allow_html=True)
