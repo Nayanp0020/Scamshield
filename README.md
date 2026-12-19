@@ -1,15 +1,3 @@
----
-title: ScamShield
-emoji: 🛡️
-colorFrom: blue
-colorTo: indigo
-sdk: streamlit
-sdk_version: 1.39.0
-app_file: app.py
-python_version: "3.11"
-pinned: false
----
-
 # 🛡️ ScamShield — SMS, WhatsApp & Link Scam Checker
 
 A practical machine learning project that helps users spot scams and phishing links in **plain English**, instead of just showing a black-box score.
