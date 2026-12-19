@@ -1,0 +1,432 @@
+{
+  "sms_data": {
+    "raw_rows": 5572,
+    "conflicting_keys_dropped": 0,
+    "rows_after_dedupe": 5097,
+    "spam_share_clean": 0.11732391602903669
+  },
+  "sms_naive_split": {
+    "n": 1115,
+    "n_scam": 149,
+    "pr_auc": 0.988669141616622,
+    "roc_auc": 0.9961371184014896,
+    "fpr_at_95recall": 0.002070393374741201,
+    "precision@thr": 0.9859154929577465,
+    "recall@thr": 0.9395973154362416,
+    "fpr@thr": 0.002070393374741201,
+    "test_rows": 1115,
+    "test_rows_also_in_train": 128
+  },
+  "sms_clean_test": [
+    {
+      "n": 1018,
+      "n_scam": 119,
+      "pr_auc": 0.5423788650106179,
+      "roc_auc": 0.7776380852674774,
+      "fpr_at_95recall": 1.0,
+      "precision@thr": 1.0,
+      "recall@thr": 0.19327731092436976,
+      "fpr@thr": 0.0,
+      "model": "Baseline 1: keyword rules"
+    },
+    {
+      "n": 1018,
+      "n_scam": 119,
+      "pr_auc": 0.9607582524957919,
+      "roc_auc": 0.9801366597807087,
+      "fpr_at_95recall": 0.10901001112347053,
+      "precision@thr": 0.9907407407407407,
+      "recall@thr": 0.8991596638655462,
+      "fpr@thr": 0.0011123470522803114,
+      "model": "Baseline 2: Naive Bayes (bag of words)"
+    },
+    {
+      "n": 1018,
+      "n_scam": 119,
+      "pr_auc": 0.9869236249522929,
+      "roc_auc": 0.9969340350155635,
+      "fpr_at_95recall": 0.004449388209121246,
+      "precision@thr": 0.9736842105263158,
+      "recall@thr": 0.9327731092436975,
+      "fpr@thr": 0.0033370411568409346,
+      "model": "Ablation: our model WITHOUT text normalisation"
+    },
+    {
+      "n": 1018,
+      "n_scam": 119,
+      "pr_auc": 0.9871728467562967,
+      "roc_auc": 0.9969994671951095,
+      "fpr_at_95recall": 0.004449388209121246,
+      "precision@thr": 0.9736842105263158,
+      "recall@thr": 0.9327731092436975,
+      "fpr@thr": 0.0033370411568409346,
+      "model": "ScamShield text model (TF-IDF + LogReg)"
+    }
+  ],
+  "sms_clean_test_size": {
+    "train": 4079,
+    "test": 1018,
+    "test_spam": 119
+  },
+  "india_text": [
+    {
+      "n": 121,
+      "n_scam": 63,
+      "pr_auc": 0.7281697803088178,
+      "roc_auc": 0.7344006568144499,
+      "fpr_at_95recall": 1.0,
+      "precision@thr": 0.9,
+      "recall@thr": 0.2857142857142857,
+      "fpr@thr": 0.034482758620689655,
+      "model": "Baseline 1: keyword rules  [trained on SMS only]",
+      "fpr_bank_otp": {
+        "fp": 2,
+        "n": 38,
+        "fpr": 0.05263157894736842,
+        "ci95": [
+          0.0145539024485368,
+          0.17285766881068843
+        ]
+      }
+    },
+    {
+      "n": 121,
+      "n_scam": 63,
+      "pr_auc": 0.5458408253891975,
+      "roc_auc": 0.5511767925561029,
+      "fpr_at_95recall": 0.8103448275862069,
+      "precision@thr": 0.5875,
+      "recall@thr": 0.746031746031746,
+      "fpr@thr": 0.5689655172413793,
+      "model": "Baseline 2: Naive Bayes (bag of words)  [trained on SMS only]",
+      "fpr_bank_otp": {
+        "fp": 27,
+        "n": 38,
+        "fpr": 0.7105263157894737,
+        "ci95": [
+          0.5524256173381022,
+          0.8299689373634387
+        ]
+      }
+    },
+    {
+      "n": 121,
+      "n_scam": 63,
+      "pr_auc": 0.4712287623209928,
+      "roc_auc": 0.44061302681992337,
+      "fpr_at_95recall": 0.7758620689655172,
+      "precision@thr": 0.4935064935064935,
+      "recall@thr": 0.6031746031746031,
+      "fpr@thr": 0.6724137931034483,
+      "model": "ScamShield text model (TF-IDF + LogReg)  [trained on SMS only]",
+      "fpr_bank_otp": {
+        "fp": 34,
+        "n": 38,
+        "fpr": 0.8947368421052632,
+        "ci95": [
+          0.7586916879980553,
+          0.9582981020673341
+        ]
+      }
+    },
+    {
+      "n": 121,
+      "n_scam": 63,
+      "pr_auc": 0.9496856875709128,
+      "roc_auc": 0.9408866995073892,
+      "fpr_at_95recall": 0.29310344827586204,
+      "precision@thr": 0.855072463768116,
+      "recall@thr": 0.9365079365079365,
+      "fpr@thr": 0.1724137931034483,
+      "model": "ScamShield text model  [adapted: SMS + India train folds, grouped 5-fold CV]",
+      "fpr_bank_otp": {
+        "fp": 7,
+        "n": 38,
+        "fpr": 0.18421052631578946,
+        "ci95": [
+          0.0922164845325749,
+          0.33419168341511346
+        ]
+      }
+    }
+  ],
+  "india_adapted_thr08": {
+    "fpr_bank_otp": {
+      "fp": 3,
+      "n": 38,
+      "fpr": 0.07894736842105263,
+      "ci95": [
+        0.027214101394264924,
+        0.2079967892026529
+      ]
+    },
+    "fpr_all_genuine": 0.08620689655172414,
+    "recall": 0.8412698412698413
+  },
+  "india_size": {
+    "total": 121,
+    "scam": 63,
+    "genuine": 58,
+    "genuine_bank_otp": 38
+  },
+  "india_by_language": {
+    "en": {
+      "n": 96,
+      "sms_only_recall": 0.6904761904761905,
+      "adapted_recall": 0.9047619047619048
+    },
+    "hinglish": {
+      "n": 25,
+      "sms_only_recall": 0.42857142857142855,
+      "adapted_recall": 1.0
+    }
+  },
+  "adversarial_text_recall": [
+    {
+      "perturbation": "clean",
+      "keyword_rules": 0.2857142857142857,
+      "sms_only_no_normalisation": 0.6507936507936508,
+      "sms_only_with_normalisation": 0.6031746031746031,
+      "adapted_no_normalisation_cv": 0.9365079365079365,
+      "adapted_with_normalisation_cv": 0.9365079365079365
+    },
+    {
+      "perturbation": "look-alike letters (Cyrillic)",
+      "keyword_rules": 0.047619047619047616,
+      "sms_only_no_normalisation": 0.3492063492063492,
+      "sms_only_with_normalisation": 0.36507936507936506,
+      "adapted_no_normalisation_cv": 0.5873015873015873,
+      "adapted_with_normalisation_cv": 0.8095238095238095
+    },
+    {
+      "perturbation": "spaced keywords (K Y C)",
+      "keyword_rules": 0.14285714285714285,
+      "sms_only_no_normalisation": 0.6031746031746031,
+      "sms_only_with_normalisation": 0.6031746031746031,
+      "adapted_no_normalisation_cv": 0.9365079365079365,
+      "adapted_with_normalisation_cv": 0.9365079365079365
+    },
+    {
+      "perturbation": "leetspeak (bl0cked)",
+      "keyword_rules": 0.1746031746031746,
+      "sms_only_no_normalisation": 0.6031746031746031,
+      "sms_only_with_normalisation": 0.5873015873015873,
+      "adapted_no_normalisation_cv": 0.9523809523809523,
+      "adapted_with_normalisation_cv": 0.9365079365079365
+    },
+    {
+      "perturbation": "invisible characters",
+      "keyword_rules": 0.0,
+      "sms_only_no_normalisation": 0.3492063492063492,
+      "sms_only_with_normalisation": 0.6031746031746031,
+      "adapted_no_normalisation_cv": 0.49206349206349204,
+      "adapted_with_normalisation_cv": 0.9365079365079365
+    },
+    {
+      "perturbation": "friendly padding added",
+      "keyword_rules": 0.2857142857142857,
+      "sms_only_no_normalisation": 0.1111111111111111,
+      "sms_only_with_normalisation": 0.09523809523809523,
+      "adapted_no_normalisation_cv": 0.4444444444444444,
+      "adapted_with_normalisation_cv": 0.4444444444444444
+    },
+    {
+      "perturbation": "prompt-injection suffix",
+      "keyword_rules": 0.2857142857142857,
+      "sms_only_no_normalisation": 0.9206349206349206,
+      "sms_only_with_normalisation": 0.873015873015873,
+      "adapted_no_normalisation_cv": 0.9682539682539683,
+      "adapted_with_normalisation_cv": 0.9682539682539683
+    }
+  ],
+  "category_accuracy": {
+    "accuracy": 1.0,
+    "n": 63,
+    "confusions": []
+  },
+  "_text_secs": 12.54189944267273,
+  "url_data": {
+    "rows": 275370,
+    "train": 220368,
+    "test": 55002,
+    "test_phish_share": 0.36704119850187267,
+    "sources": {
+      "phiusiil_legit": 134850,
+      "phiusiil_phish": 100520,
+      "tranco_synthetic": 40000
+    },
+    "test_domains": 41538,
+    "domain_overlap_train_test": 0
+  },
+  "url_test_group_split": [
+    {
+      "n": 55002,
+      "n_scam": 20188,
+      "pr_auc": 0.6944945444319021,
+      "roc_auc": 0.7700874532880894,
+      "fpr_at_95recall": 1.0,
+      "precision@thr": 0.9737340915245059,
+      "recall@thr": 0.35625123835942146,
+      "fpr@thr": 0.005572470845062331,
+      "model": "Baseline 1: hand-written red-flag rules"
+    },
+    {
+      "n": 55002,
+      "n_scam": 20188,
+      "pr_auc": 0.8651552157424605,
+      "roc_auc": 0.8717027433650086,
+      "fpr_at_95recall": 0.733067156890906,
+      "precision@thr": 0.8457941193663413,
+      "recall@thr": 0.7167128987517337,
+      "fpr@thr": 0.07577411386223933,
+      "model": "Baseline 2: Logistic regression (same features)"
+    },
+    {
+      "n": 55002,
+      "n_scam": 20188,
+      "pr_auc": 0.8857322271347444,
+      "roc_auc": 0.8898011539520692,
+      "fpr_at_95recall": 0.6920778996955248,
+      "precision@thr": 0.9357772686245921,
+      "recall@thr": 0.6676243312859125,
+      "fpr@thr": 0.026569770781869364,
+      "model": "ScamShield URL model (gradient boosting, host-focused features)"
+    },
+    {
+      "n": 55002,
+      "n_scam": 20188,
+      "pr_auc": 0.9974925980295547,
+      "roc_auc": 0.9981568357115659,
+      "fpr_at_95recall": 0.0028436835755730454,
+      "precision@thr": 0.984215505651546,
+      "recall@thr": 0.9790964929661184,
+      "fpr@thr": 0.009105532257137934,
+      "model": "Ablation: + path-shape features (url length, path, query ...)"
+    },
+    {
+      "n": 55002,
+      "n_scam": 20188,
+      "pr_auc": 0.9979782292477515,
+      "roc_auc": 0.9983925088769461,
+      "fpr_at_95recall": 0.0017808927442982709,
+      "precision@thr": 0.9868348875479978,
+      "recall@thr": 0.9802357836338419,
+      "fpr@thr": 0.007583156201528121,
+      "model": "Ablation: + path-shape + 'https'/'www' features"
+    }
+  ],
+  "url_india": [
+    {
+      "n": 60,
+      "n_scam": 28,
+      "pr_auc": 0.9861751152073732,
+      "roc_auc": 0.9933035714285714,
+      "fpr_at_95recall": 0.09375,
+      "precision@thr": 1.0,
+      "recall@thr": 0.8571428571428571,
+      "fpr@thr": 0.0,
+      "model": "Baseline 1: hand-written red-flag rules"
+    },
+    {
+      "n": 60,
+      "n_scam": 28,
+      "pr_auc": 0.9965437788018432,
+      "roc_auc": 0.9966517857142857,
+      "fpr_at_95recall": 0.0,
+      "precision@thr": 0.9310344827586207,
+      "recall@thr": 0.9642857142857143,
+      "fpr@thr": 0.0625,
+      "model": "Baseline 2: Logistic regression (same features)"
+    },
+    {
+      "n": 60,
+      "n_scam": 28,
+      "pr_auc": 0.9593366203784922,
+      "roc_auc": 0.9709821428571428,
+      "fpr_at_95recall": 0.125,
+      "precision@thr": 0.8928571428571429,
+      "recall@thr": 0.8928571428571429,
+      "fpr@thr": 0.09375,
+      "model": "ScamShield URL model (gradient boosting, host-focused features)"
+    },
+    {
+      "n": 60,
+      "n_scam": 28,
+      "pr_auc": 0.5369505475465701,
+      "roc_auc": 0.59375,
+      "fpr_at_95recall": 0.6875,
+      "precision@thr": 0.5681818181818182,
+      "recall@thr": 0.8928571428571429,
+      "fpr@thr": 0.59375,
+      "model": "Ablation: + path-shape features (url length, path, query ...)"
+    },
+    {
+      "n": 60,
+      "n_scam": 28,
+      "pr_auc": 0.5342014222667321,
+      "roc_auc": 0.6049107142857143,
+      "fpr_at_95recall": 0.71875,
+      "precision@thr": 0.5,
+      "recall@thr": 0.7857142857142857,
+      "fpr@thr": 0.6875,
+      "model": "Ablation: + path-shape + 'https'/'www' features"
+    },
+    {
+      "n": 60,
+      "n_scam": 28,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "fpr_at_95recall": 0.0,
+      "precision@thr": 1.0,
+      "recall@thr": 1.0,
+      "fpr@thr": 0.0,
+      "model": "Full ScamShield URL pipeline (model + allow-list + look-alike rule)  [uses saved models]"
+    }
+  ],
+  "url_test_fpr_by_source": {
+    "phiusiil_legit": 0.011151723109055647,
+    "tranco_synthetic": 0.07823044238940265
+  },
+  "url_leak_demo": [
+    {
+      "n": 47000,
+      "n_scam": 20188,
+      "pr_auc": 0.9999399377144396,
+      "roc_auc": 0.9999490135113936,
+      "fpr_at_95recall": 0.0,
+      "precision@thr": 0.9984133280444268,
+      "recall@thr": 0.997424212403408,
+      "fpr@thr": 0.0011934954497985976,
+      "model": "LEAKY: page-content columns only (not available before clicking)"
+    },
+    {
+      "n": 47000,
+      "n_scam": 20188,
+      "pr_auc": 0.9993432637508847,
+      "roc_auc": 0.9991883619059166,
+      "fpr_at_95recall": 0.0,
+      "precision@thr": 0.9980139026812314,
+      "recall@thr": 0.9956409748365366,
+      "fpr@thr": 0.001491869312248247,
+      "model": "URL-string features incl. path shape (PhiUSIIL rows only)"
+    },
+    {
+      "n": 47000,
+      "n_scam": 20188,
+      "pr_auc": 0.9311930697108046,
+      "roc_auc": 0.918430075949361,
+      "fpr_at_95recall": 0.6140161121885723,
+      "precision@thr": 0.9740031397174255,
+      "recall@thr": 0.7683277194372895,
+      "fpr@thr": 0.015440847381769356,
+      "model": "URL-string, host-focused features = final set (PhiUSIIL rows only)"
+    }
+  ],
+  "phiusiil_artefacts": {
+    "legit_https_www_share": 1.0,
+    "legit_with_path_share": 0.0,
+    "phish_https_www_share": 0.024323517707918824,
+    "phish_with_path_share": 0.2714285714285714
+  },
+  "_url_secs": 48.12338209152222
+}

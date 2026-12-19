@@ -1,0 +1,7 @@
+# Pinned to versions that are known to work together (use Python 3.10, 3.11 or 3.12)
+streamlit==1.39.0
+scikit-learn==1.5.2
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.14.1
+joblib==1.4.2
